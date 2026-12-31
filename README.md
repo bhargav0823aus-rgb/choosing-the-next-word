@@ -1,5 +1,9 @@
 # Choosing the Next Word
 
+<!-- series -->
+*Project 19 of 20 in my NLP from scratch series. Previous: [Fine-Tune With Less](https://github.com/bhargav0823aus-rgb/fine-tune-with-less) · next: [Teach by Preference](https://github.com/bhargav0823aus-rgb/teach-by-preference)*
+<!-- /series -->
+
 A language model does not write. It gives a score to every possible next word, and then stops. Something else has to choose, and that choice decides whether the text is dull, sensible or wild.
 
 This project builds seven ways to choose, from scratch, and tests them all on the same model: a small one that I trained on short children's stories.
@@ -156,3 +160,44 @@ python -m nextpick.plots
 - Leviathan, Kalman and Matias (2022), and Chen et al. (2023), for speculative decoding
 - [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), Eldan and Li (2023), CDLA-Sharing 1.0
 - The model itself comes from [building-a-transformer-by-hand](https://github.com/bhargav0823aus-rgb/building-a-transformer-by-hand), where I explain each part
+
+<!-- series -->
+## The whole series
+
+<details>
+<summary>All 20 projects</summary>
+
+**Text basics**
+
+1. [Cleaning Messy Text](https://github.com/bhargav0823aus-rgb/cleaning-messy-text): tokeniser, sentence splitter, stemmer
+2. [Three Ways to Split Words](https://github.com/bhargav0823aus-rgb/three-ways-to-split-words): BPE, WordPiece, Unigram
+3. [Build a Search Engine](https://github.com/bhargav0823aus-rgb/build-a-search-engine): inverted index, TF-IDF, BM25
+4. [Fix My Spelling](https://github.com/bhargav0823aus-rgb/fix-my-spelling): edit distance, noisy channel
+5. [Predict the Next Word](https://github.com/bhargav0823aus-rgb/predict-the-next-word): n-grams, Kneser-Ney
+
+**Classic machine learning**
+
+6. [Is This Spam?](https://github.com/bhargav0823aus-rgb/is-this-spam): Naive Bayes
+7. [Good Review, Bad Review](https://github.com/bhargav0823aus-rgb/good-review-bad-review): logistic regression
+8. [Name That Word Type](https://github.com/bhargav0823aus-rgb/name-that-word-type): hidden Markov model, Viterbi
+9. [Find the Names](https://github.com/bhargav0823aus-rgb/find-the-names): conditional random field
+10. [How Sentences Fit Together](https://github.com/bhargav0823aus-rgb/how-sentences-fit-together): dependency parser
+11. [What Is This About?](https://github.com/bhargav0823aus-rgb/what-is-this-about): LDA topic model
+12. [The Short Version](https://github.com/bhargav0823aus-rgb/the-short-version): TextRank, ROUGE
+
+**Neural networks**
+
+13. [Tiny Autograd](https://github.com/bhargav0823aus-rgb/tiny-autograd): automatic differentiation
+14. [Networks With Memory](https://github.com/bhargav0823aus-rgb/networks-with-memory): RNN, GRU, LSTM
+15. [Reading With Filters](https://github.com/bhargav0823aus-rgb/reading-with-filters): convolutional network
+16. [Translate With Attention](https://github.com/bhargav0823aus-rgb/translate-with-attention): seq2seq with attention, BLEU
+
+**Modern language models**
+
+17. [BERT in Miniature](https://github.com/bhargav0823aus-rgb/bert-in-miniature): masked language model
+18. [Fine-Tune With Less](https://github.com/bhargav0823aus-rgb/fine-tune-with-less): LoRA
+19. **Choosing the Next Word**: beam search, top-p, speculative decoding (you are here)
+20. [Teach by Preference](https://github.com/bhargav0823aus-rgb/teach-by-preference): DPO
+
+</details>
+<!-- /series -->

@@ -4,6 +4,32 @@ A language model does not write. It gives a score to every possible next word, a
 
 This project builds seven ways to choose, from scratch, and tests them all on the same model: a small one that I trained on short children's stories.
 
+## Where you meet this
+
+If you have ever used the settings of a language model, you know some of these methods by name. *Temperature* and *top-p* are offered by nearly every service, and most people move the sliders without knowing what they do.
+
+Which setting is right depends on the job:
+
+| Job | What you want | Typical choice |
+|---|---|---|
+| Writing code, looking up facts | the same safe answer every time | greedy, or a low temperature |
+| Chatting, telling stories | variety, without nonsense | top-p, or a temperature a little below 1 |
+| Translating, turning speech into text | the one best answer | beam search |
+
+The model is the same in all three cases. Only the way of choosing is different.
+
+**Speculative decoding** is not a setting that you see. Large services use it behind the scenes, because it makes answers appear faster without changing what the model would say.
+
+### The words used on this page
+
+| Term | Meaning |
+|---|---|
+| Piece (token) | what the model reads and writes: a short word or a part of a longer one |
+| Score (logit) | a number for each possible next piece. Higher means more suitable |
+| Softmax | turns the scores into chances that add up to 100% |
+| Perplexity | how surprising a text is for the model, as a number of equally likely choices |
+| Cache | what the model remembers about the earlier pieces, so that it need not read them again |
+
 ## What the model gives you
 
 These are real chances from the trained model:
@@ -32,6 +58,14 @@ Suppose there are only four possible words, with chances of 50%, 30%, 15% and 5%
 
 **Why top-p is clever.** Top-k always keeps the same number of words. Top-p adapts. In the two charts above, it keeps 1 of the 4,000 pieces when the model is sure, and 15 when many words fit.
 
+**Where do these numbers come from?** You can check them with a pocket calculator.
+
+- **Heat 0.5** squares every chance: 0.25, 0.09, 0.0225 and 0.0025. Together that is 0.365. Divide each one by it, and you get 68.5%, 24.7%, 6.2% and 0.7%. The strong ones get stronger.
+- **Heat 2** takes the square root of every chance: 0.71, 0.55, 0.39 and 0.22. Divided by their sum, that gives 37.9%, 29.4%, 20.8% and 12.0%. The differences shrink.
+- **Top-p (0.7)** goes down the list and adds up: 50%, then 80%. That is past 70%, so it stops there. The two words that are left share the 100% between them in the old proportion.
+
+In the code, the heat divides the *scores* and not the chances. The result is the same, because the scores are logarithms.
+
 ## How the code works
 
 All seven are in [decode.py](src/nextpick/decode.py). Heat, top-k and top-p are a few lines each:
@@ -45,6 +79,8 @@ if top_p is not None:
     share = ordered.softmax(-1)
     drop = share.cumsum(-1) - share >= top_p  # the piece that crosses the line stays in
 ```
+
+**What about beam search?** Greedy looks one step ahead. It can walk into a dead end, where a good first word leads to a bad sentence. Beam search keeps five texts at the same time. In each round it tries all 4,000 pieces for each of the five, and out of these 20,000 it keeps the five best. This is ideal when there is one correct answer. As the results show, it is a bad idea for stories.
 
 ## Which one writes best?
 
@@ -76,6 +112,8 @@ Each method continued 200 stories that the model had never seen. "Real stories" 
 **Real writing keeps surprising you.** The chart on the right follows one story, piece by piece. In the real story, 39% of the pieces came as a surprise to the model (it gave them a chance of less than 10%). In the beam search text, only 1% did.
 
 **The numbers do not tell you everything.** By all three measurements, plain sampling is closest to real stories. But read the example: a strawberry appears from nowhere. The measurements count surprise and variety. They do not check whether a story makes sense. That is why heat or top-p is the usual choice: a little less variety, and fewer strange jumps.
+
+**Why does the best text get stuck in a loop?** Once a sentence has appeared, it is a little more likely to appear again. If you always take the most likely piece, you follow this pull every time, and each repetition makes the next one more likely. A bit of chance is enough to break out of the loop.
 
 ## Writing faster with a helper
 
@@ -143,11 +181,27 @@ python -m nextpick.speed              # 5 minutes. Run it alone
 python -m nextpick.plots
 ```
 
+![How much has to be read again without a cache](images/cache.png)
+
+**How much work does it save?** Take a start of 24 pieces and 160 new ones. Without a cache, the model first reads 24 pieces, then 25, then 26, and so on up to 183. That adds up to 16,560. With the cache, it reads the start once and then a single piece each time, which makes 183. That is 90 times less.
+
+**What exactly is remembered?** In attention, each piece offers a *key* (what it can be found by) and a *value* (what it has to say). Neither of them changes when more text is added behind it. So they can be stored, and only the newest piece has to be worked out. Speculative decoding needs one more trick: when guesses are refused, the cache is cut back to the last piece that was accepted. That is what the function `cut` is for.
+
 ## Limits
 
 - One small model and one kind of text. Simple children's stories are easy to predict, so other texts may give different results.
 - Speeds are for one text at a time on a laptop GPU.
 - "Better" here means "closer to real stories" on three measurements. I did not ask people to judge the texts.
+
+## Questions you might ask
+
+**Why does a chatbot give a different answer each time?** Because it rolls a dice for each piece. With the same starting number for the random generator, the same text comes out again. The tests in this project rely on that.
+
+**Is temperature 0 allowed?** Dividing by zero is not possible, so programs treat it as a special case and simply take the best piece. That is greedy.
+
+**Do these settings change what the model knows?** No. They only decide how bold it is with what it already believes. A lower temperature does not make a model more truthful. It makes it repeat its most likely answer more reliably, and that answer can be wrong.
+
+**What would come next?** Asking people which stories they like better. All three measurements here can be fooled, and only readers can say whether a story makes sense.
 
 ## Credits
 

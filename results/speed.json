@@ -1,0 +1,80 @@
+{
+ "cuda": {
+  "greedy, big model without its cache": {
+   "pieces_per_second": 56.7
+  },
+  "greedy, big model": {
+   "pieces_per_second": 58.5
+  },
+  "top-p, big model": {
+   "pieces_per_second": 53.2
+  },
+  "top-p, small model": {
+   "pieces_per_second": 130.1
+  },
+  "speculative, 1 ahead": {
+   "pieces_per_second": 61.4,
+   "guesses_kept": 0.656,
+   "big_model_runs_per_100_pieces": 60.6
+  },
+  "speculative, 2 ahead": {
+   "pieces_per_second": 57.6,
+   "guesses_kept": 0.529,
+   "big_model_runs_per_100_pieces": 48.9
+  },
+  "speculative, 3 ahead": {
+   "pieces_per_second": 53.1,
+   "guesses_kept": 0.417,
+   "big_model_runs_per_100_pieces": 45.0
+  },
+  "speculative, 4 ahead": {
+   "pieces_per_second": 49.7,
+   "guesses_kept": 0.379,
+   "big_model_runs_per_100_pieces": 40.5
+  },
+  "speculative, 6 ahead": {
+   "pieces_per_second": 41.3,
+   "guesses_kept": 0.274,
+   "big_model_runs_per_100_pieces": 38.4
+  }
+ },
+ "cpu": {
+  "greedy, big model without its cache": {
+   "pieces_per_second": 20.8
+  },
+  "greedy, big model": {
+   "pieces_per_second": 61.5
+  },
+  "top-p, big model": {
+   "pieces_per_second": 56.4
+  },
+  "top-p, small model": {
+   "pieces_per_second": 265.3
+  },
+  "speculative, 1 ahead": {
+   "pieces_per_second": 77.1,
+   "guesses_kept": 0.666,
+   "big_model_runs_per_100_pieces": 60.1
+  },
+  "speculative, 2 ahead": {
+   "pieces_per_second": 72.1,
+   "guesses_kept": 0.492,
+   "big_model_runs_per_100_pieces": 50.9
+  },
+  "speculative, 3 ahead": {
+   "pieces_per_second": 69.0,
+   "guesses_kept": 0.442,
+   "big_model_runs_per_100_pieces": 43.9
+  },
+  "speculative, 4 ahead": {
+   "pieces_per_second": 62.5,
+   "guesses_kept": 0.366,
+   "big_model_runs_per_100_pieces": 41.2
+  },
+  "speculative, 6 ahead": {
+   "pieces_per_second": 54.6,
+   "guesses_kept": 0.28,
+   "big_model_runs_per_100_pieces": 38.0
+  }
+ }
+}

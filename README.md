@@ -1,4 +1,4 @@
-# Choosing the Next Word
+# Text Generation Using Beam Search and Sampling
 
 A language model does not write. It gives a score to every possible next word, and then stops. Something else has to choose, and that choice decides whether the text is dull, sensible or wild.
 
@@ -209,4 +209,4 @@ python -m nextpick.plots
 - Fan, Lewis and Dauphin, *Hierarchical Neural Story Generation* (2018), for top-k
 - Leviathan, Kalman and Matias (2022), and Chen et al. (2023), for speculative decoding
 - [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), Eldan and Li (2023), CDLA-Sharing 1.0
-- The model itself comes from [building-a-transformer-by-hand](https://github.com/bhargav0823aus-rgb/building-a-transformer-by-hand), where I explain each part
+- The model itself comes from [transformer-from-scratch](https://github.com/bhargav0823aus-rgb/transformer-from-scratch), where I explain each part

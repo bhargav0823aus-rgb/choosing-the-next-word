@@ -1,4 +1,4 @@
-# Code map: Choosing the Next Word
+# Code map: Text Generation Using Beam Search and Sampling
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
